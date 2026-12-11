@@ -31,7 +31,7 @@ Represents your protected site (e.g., *Maison*, hardware range `BIRDIE / IP`):
 | **Sync notice** | `sensor` (`enum`) | Diagnostic | Built-in reminder directly on the hub page explaining cloud-polling freshness limitations. |
 
 ### 2. Automatic Equipment Discovery (Child Devices)
-Every equipment reported by the EPS API is automatically created as its own Home Assistant **Device**, linked to the main hub (`via_device`), with model information and room/area suggestion (`suggested_area`):
+Every equipment reported by the EPS API is automatically created as its own Home Assistant **Device**, linked to the main hub (`via_device`), with its model information:
 
 | Entity | Platform | Applies To | Description |
 |---|---|---|---|

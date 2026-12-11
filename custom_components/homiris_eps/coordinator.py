@@ -153,7 +153,6 @@ class EPSDataUpdateCoordinator(DataUpdateCoordinator[EPSData]):
             manufacturer=MANUFACTURER,
             model=equipment.model or equipment.type_label,
             name=equipment.device_name,
-            suggested_area=equipment.zone,
         )
 
     def _should_sync_equipment(self, now: datetime) -> bool:
