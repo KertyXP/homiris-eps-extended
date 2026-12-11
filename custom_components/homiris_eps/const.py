@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from homeassistant.components.alarm_control_panel import AlarmControlPanelState
 
-DOMAIN = "eps"
+DOMAIN = "homiris_eps"
 MANUFACTURER = "EPS / Homiris"
 
 API_BASE_URL = "https://y41hsspp-mobile.eps-api.com/"

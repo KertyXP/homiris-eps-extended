@@ -1,0 +1,12 @@
+{
+  "domain": "homiris_eps",
+  "name": "Homiris / EPS Extended",
+  "version": "2.0.0",
+  "codeowners": ["@KertyXP", "@parvarm"],
+  "config_flow": true,
+  "documentation": "https://github.com/KertyXP/homiris-eps-extended",
+  "iot_class": "cloud_polling",
+  "loggers": ["custom_components.homiris_eps"],
+  "issue_tracker": "https://github.com/KertyXP/homiris-eps-extended/issues",
+  "requirements": []
+}

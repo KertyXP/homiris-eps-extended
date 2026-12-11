@@ -1,5 +1,5 @@
 {
-  "name": "EPS Integration for Home Assistant",
-  "homeassistant": "2023.11",
+  "name": "Homiris / EPS Extended",
+  "homeassistant": "2024.11.0",
   "render_readme": true
 }
