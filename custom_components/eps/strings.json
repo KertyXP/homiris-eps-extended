@@ -2,20 +2,115 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to EPS",
+        "title": "Connect to EPS / Homiris",
+        "description": "Enter your EPS / Homiris subscriber credentials. Note: this integration uses cloud polling only (read-only); equipment states may not always be up to date, especially when the alarm is disarmed.",
         "data": {
-          "token": "[%key:common::config_flow::data::access_token%]",
           "username": "[%key:common::config_flow::data::username%]",
-          "password": "[%key:common::config_flow::data::password%]"
+          "password": "[%key:common::config_flow::data::password%]",
+          "token": "[%key:common::config_flow::data::access_token%]"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate EPS / Homiris",
+        "description": "Your EPS / Homiris credentials are no longer valid. Please enter your updated credentials.",
+        "data": {
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "token": "[%key:common::config_flow::data::access_token%]"
         }
       }
     },
     "error": {
       "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "wrong_account": "The credentials belong to a different EPS / Homiris site."
+    }
+  },
+  "entity": {
+    "alarm_control_panel": {
+      "alarm_status": {
+        "name": "Alarm status"
+      }
+    },
+    "number": {
+      "polling_interval": {
+        "name": "Polling interval"
+      },
+      "equipment_polling_interval": {
+        "name": "Equipment polling interval"
+      }
+    },
+    "sensor": {
+      "security_procedure": {
+        "name": "Security procedure"
+      },
+      "fire_monitoring": {
+        "name": "Fire monitoring"
+      },
+      "temperature_monitoring": {
+        "name": "Temperature monitoring"
+      },
+      "fog_machine": {
+        "name": "Fog machine"
+      },
+      "active_temperature_sensors": {
+        "name": "Active temperature sensors"
+      },
+      "active_keypad_codes": {
+        "name": "Active keypad codes"
+      },
+      "system_last_update": {
+        "name": "System last update"
+      },
+      "last_alarm_sync": {
+        "name": "Last alarm sync"
+      },
+      "last_equipment_sync": {
+        "name": "Last equipment sync"
+      },
+      "sync_notice": {
+        "name": "Sync notice",
+        "state": {
+          "cloud_polling_notice": "Cloud polling only; equipment states may not be up to date, especially when disarmed."
+        }
+      },
+      "device_type": {
+        "name": "Device type"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "last_test": {
+        "name": "Last test"
+      }
+    },
+    "binary_sensor": {
+      "technical_issue": {
+        "name": "Technical issue"
+      },
+      "contact": {
+        "name": "Contact"
+      },
+      "motion": {
+        "name": "Motion"
+      },
+      "smoke": {
+        "name": "Smoke"
+      },
+      "low_battery": {
+        "name": "Low battery"
+      },
+      "technical_failure": {
+        "name": "Technical failure"
+      },
+      "test_overdue": {
+        "name": "Test overdue"
+      }
     }
   }
 }

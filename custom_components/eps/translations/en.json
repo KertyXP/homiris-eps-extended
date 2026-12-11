@@ -1,21 +1,116 @@
 {
-    "config": {
-        "abort": {
-            "already_configured": "Device is already configured"
-        },
-        "error": {
-            "cannot_connect": "Failed to connect",
-            "unknown": "Unexpected error"
-        },
-        "step": {
-            "user": {
-                "data": {
-                    "password": "Password",
-                    "token": "Access token",
-                    "username": "Username"
-                },
-                "title": "Connect to EPS"
-            }
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "wrong_account": "The credentials belong to a different EPS / Homiris site."
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the EPS / Homiris API",
+      "invalid_auth": "Invalid authentication credentials",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "title": "Connect to EPS / Homiris",
+        "description": "Enter your EPS / Homiris subscriber credentials. Note: this integration uses cloud polling only (read-only); equipment states may not always be up to date, especially when the alarm is disarmed.",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "token": "Access token"
         }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate EPS / Homiris",
+        "description": "Your EPS / Homiris credentials are no longer valid. Please enter your updated credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "token": "Access token"
+        }
+      }
     }
+  },
+  "entity": {
+    "alarm_control_panel": {
+      "alarm_status": {
+        "name": "Alarm status"
+      }
+    },
+    "number": {
+      "polling_interval": {
+        "name": "Polling interval"
+      },
+      "equipment_polling_interval": {
+        "name": "Equipment polling interval"
+      }
+    },
+    "sensor": {
+      "security_procedure": {
+        "name": "Security procedure"
+      },
+      "fire_monitoring": {
+        "name": "Fire monitoring"
+      },
+      "temperature_monitoring": {
+        "name": "Temperature monitoring"
+      },
+      "fog_machine": {
+        "name": "Fog machine"
+      },
+      "active_temperature_sensors": {
+        "name": "Active temperature sensors"
+      },
+      "active_keypad_codes": {
+        "name": "Active keypad codes"
+      },
+      "system_last_update": {
+        "name": "System last update"
+      },
+      "last_alarm_sync": {
+        "name": "Last alarm sync"
+      },
+      "last_equipment_sync": {
+        "name": "Last equipment sync"
+      },
+      "sync_notice": {
+        "name": "Sync notice",
+        "state": {
+          "cloud_polling_notice": "Cloud polling only; equipment states may not be up to date, especially when disarmed."
+        }
+      },
+      "device_type": {
+        "name": "Device type"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "last_test": {
+        "name": "Last test"
+      }
+    },
+    "binary_sensor": {
+      "technical_issue": {
+        "name": "Technical issue"
+      },
+      "contact": {
+        "name": "Contact"
+      },
+      "motion": {
+        "name": "Motion"
+      },
+      "smoke": {
+        "name": "Smoke"
+      },
+      "low_battery": {
+        "name": "Low battery"
+      },
+      "technical_failure": {
+        "name": "Technical failure"
+      },
+      "test_overdue": {
+        "name": "Test overdue"
+      }
+    }
+  }
 }

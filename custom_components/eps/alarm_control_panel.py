@@ -1,78 +1,64 @@
-"""Interfaces with EPS control panels."""
+"""Read-only alarm control panel platform for the EPS / Homiris integration."""
+
 from __future__ import annotations
 
-from homeassistant.components.alarm_control_panel import (
-    AlarmControlPanelEntity,
-    AlarmControlPanelEntityFeature,
-)
-from homeassistant.config_entries import ConfigEntry
+from typing import Any
+
 from homeassistant.components.alarm_control_panel import (
     AlarmControlPanelEntity,
     AlarmControlPanelEntityFeature,
     AlarmControlPanelState,
 )
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, SYNC_NOTICE_DETAIL
 from .coordinator import EPSDataUpdateCoordinator
+from .entity import EPSHubEntity
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
+    hass: HomeAssistant,
+    entry: ConfigEntry,
+    async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Set up a EPS alarm control panel based on a config entry."""
+    """Set up the read-only EPS alarm control panel for a config entry."""
     coordinator: EPSDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([EPSPanel(coordinator)], False)
+    async_add_entities([EPSAlarmPanel(coordinator)])
 
 
-class EPSPanel(CoordinatorEntity[EPSDataUpdateCoordinator], AlarmControlPanelEntity):
-    """Representation of an EPS device."""
+class EPSAlarmPanel(EPSHubEntity, AlarmControlPanelEntity):
+    """Read-only representation of the EPS / Homiris alarm control panel."""
 
-    _attr_has_entity_name = True
-    _attr_name = None
-    _attr_supported_features = (
-        AlarmControlPanelEntityFeature.ARM_NIGHT
-        | AlarmControlPanelEntityFeature.ARM_AWAY
-    )
+    _attr_translation_key = "alarm_status"
+    _attr_supported_features = AlarmControlPanelEntityFeature(0)
+    _attr_code_arm_required = False
 
     def __init__(self, coordinator: EPSDataUpdateCoordinator) -> None:
-        """Create the entity with a DataUpdateCoordinator."""
-        super().__init__(coordinator)
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, coordinator.site)},
-            manufacturer="EPS Homiris",
-            name="EPS",
-        )
-        self._attr_unique_id = coordinator.site
+        """Initialize the read-only alarm panel entity."""
+        super().__init__(coordinator, "alarm_status")
 
     @property
     def alarm_state(self) -> AlarmControlPanelState | None:
-        """Return the state of the device."""
-        return self.coordinator.state
+        """Return the current alarm state."""
+        if self.coordinator.data is None:
+            return None
+        return self.coordinator.data.alarm_state
 
-    def alarm_disarm(self, code: str | None = None) -> None:
-        """Send disarm command."""
-        # The update takes roughly 5s to be applied, so we manually update it here.
-        # In case it fails server side, it will be anyway updated at next scan
-        if self.coordinator.eps_api.disarm(silent=True):
-            self.coordinator.state = AlarmControlPanelState.DISARMED
-            self.schedule_update_ha_state()
-
-    def alarm_arm_night(self, code: str | None = None) -> None:
-        """Send arm night command."""
-        # The update takes roughly 5s to be applied, so we manually update it here.
-        # In case it fails server side, it will be anyway updated at next scan
-        if self.coordinator.eps_api.arm_night(silent=True):
-            self.coordinator.state = AlarmControlPanelState.ARMED_NIGHT
-            self.schedule_update_ha_state()
-
-    def alarm_arm_away(self, code: str | None = None) -> None:
-        """Send arm away command."""
-        # The update takes roughly 5s to be applied, so we manually update it here.
-        # In case it fails server side, it will be anyway updated at next scan
-        if self.coordinator.eps_api.arm_away(silent=False):
-            self.coordinator.state = AlarmControlPanelState.ARMED_AWAY
-            self.schedule_update_ha_state()
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return additional alarm metadata."""
+        data = self.coordinator.data
+        if data is None:
+            return {"note": SYNC_NOTICE_DETAIL}
+        return {
+            "raw_security_mode": data.raw_security_mode,
+            "security_procedure": data.security_procedure,
+            "system_last_update": (
+                data.system_last_update.isoformat()
+                if data.system_last_update is not None
+                else None
+            ),
+            "note": SYNC_NOTICE_DETAIL,
+        }

@@ -1,0 +1,116 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Cet appareil est déjà configuré",
+      "reauth_successful": "La ré-authentification a réussi",
+      "wrong_account": "Les identifiants correspondent à un autre site EPS / Homiris."
+    },
+    "error": {
+      "cannot_connect": "Impossible de se connecter à l'API EPS / Homiris",
+      "invalid_auth": "Identifiants d'authentification invalides",
+      "unknown": "Erreur inattendue"
+    },
+    "step": {
+      "user": {
+        "title": "Connexion à EPS / Homiris",
+        "description": "Saisissez vos identifiants abonné EPS / Homiris. Remarque : cette intégration fonctionne uniquement par polling cloud (lecture seule) ; l'état des équipements peut ne pas être à jour, surtout lorsque l'alarme est désarmée.",
+        "data": {
+          "username": "Identifiant",
+          "password": "Mot de passe",
+          "token": "Jeton d'accès"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ré-authentifier EPS / Homiris",
+        "description": "Vos identifiants EPS / Homiris ne sont plus valides. Veuillez saisir vos identifiants mis à jour.",
+        "data": {
+          "username": "Identifiant",
+          "password": "Mot de passe",
+          "token": "Jeton d'accès"
+        }
+      }
+    }
+  },
+  "entity": {
+    "alarm_control_panel": {
+      "alarm_status": {
+        "name": "Statut de l'alarme"
+      }
+    },
+    "number": {
+      "polling_interval": {
+        "name": "Intervalle de synchronisation"
+      },
+      "equipment_polling_interval": {
+        "name": "Intervalle de synchronisation des équipements"
+      }
+    },
+    "sensor": {
+      "security_procedure": {
+        "name": "Procédure de sécurité"
+      },
+      "fire_monitoring": {
+        "name": "Surveillance incendie"
+      },
+      "temperature_monitoring": {
+        "name": "Suivi de température"
+      },
+      "fog_machine": {
+        "name": "Générateur de brouillard"
+      },
+      "active_temperature_sensors": {
+        "name": "Sondes de température actives"
+      },
+      "active_keypad_codes": {
+        "name": "Codes clavier actifs"
+      },
+      "system_last_update": {
+        "name": "Dernière mise à jour système"
+      },
+      "last_alarm_sync": {
+        "name": "Dernière synchro de l'alarme"
+      },
+      "last_equipment_sync": {
+        "name": "Dernière synchro des équipements"
+      },
+      "sync_notice": {
+        "name": "Information de synchronisation",
+        "state": {
+          "cloud_polling_notice": "Polling cloud uniquement ; l'état des équipements peut ne pas être à jour, surtout lorsque l'alarme est désarmée."
+        }
+      },
+      "device_type": {
+        "name": "Type d'équipement"
+      },
+      "temperature": {
+        "name": "Température"
+      },
+      "last_test": {
+        "name": "Dernier test"
+      }
+    },
+    "binary_sensor": {
+      "technical_issue": {
+        "name": "Défaut technique"
+      },
+      "contact": {
+        "name": "Contact"
+      },
+      "motion": {
+        "name": "Mouvement"
+      },
+      "smoke": {
+        "name": "Fumée"
+      },
+      "low_battery": {
+        "name": "Batterie faible"
+      },
+      "technical_failure": {
+        "name": "Panne technique"
+      },
+      "test_overdue": {
+        "name": "Test en retard"
+      }
+    }
+  }
+}
